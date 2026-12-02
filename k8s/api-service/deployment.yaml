@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api-service
-          image: ghcr.io/kaanapp/api-service:4a6379fac75a3274876787f574e4822d65b48d26
+          image: ghcr.io/kaanapp/api-service:0916f913d31099a303c0ae85b33f1f85605d4eeb
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
