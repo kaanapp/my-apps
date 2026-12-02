@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: test
+resources:
+  - ../../base
+images:
+  - name: ghcr.io/kaanapp/api-service
+    newTag: 291334c051ec0d8983178216b4da5420c6429f7f
+replicas:
+  - name: api-service
+    count: 1
+patches:
+  - target:
+      kind: ConfigMap
+      name: api-service-config
+    patch: |-
+      - op: replace
+        path: /data/APP_MESSAGE
+        value: "TEST Ortamı - api-service"
