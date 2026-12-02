@@ -27,7 +27,7 @@ jobs:
       - name: Image'ı build et ve gönder
         uses: docker/build-push-action@v6
         with:
-          context: service/api-service
+          context: services/api-service
           push: true
           tags: |
             ghcr.io/kaanapp/api-service:${{ github.sha }}
