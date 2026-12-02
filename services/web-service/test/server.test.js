@@ -37,7 +37,7 @@ test('detay sayfası açılıyor', async () => {
 });
 test('olmayan sayfa 404 döner', async () => {
     const res = await fetch(`${BASE}/notaccess`);
-    assert.strictEqual(res.status, 400);
+    assert.strictEqual(res.status, 404);
 });
 test ('api-service yoksa /api 502 döner',async () => {
     const res = await fetch(`${BASE}/api`);
