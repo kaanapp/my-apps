@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: web-service
-          image: ghcr.io/kaanapp/web-service:c449a8ad5b23f95b966a40e13fab93904b6cb473
+          image: ghcr.io/kaanapp/web-service:0916f913d31099a303c0ae85b33f1f85605d4eeb
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
