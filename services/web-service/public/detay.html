@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>DETAY</title></head>
+<body style="font-family: sans-serif;text-align: center;margin-top: 80px;">
+    <h1>Detay Sayfası</h1>
+    <p id="mesaj">Yükleniyor...</p>
+    <p id="pod" style="color: gray"></p>
+    <a href="/">Ana Sayfaya Dön</a>
+    <script>
+        fetch('/api')
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('mesaj').textContent = data.mesaj;
+                document.getElementById('pod').textContent = 'Yanıt Veren Pod: ' + data.hostname;
+            })
+            .catch(() => {
+                document.getElementById('mesaj').textContent = 'API servisine ulaşılamadı.'
+            });
+    </script>
+</body>
+</html>
