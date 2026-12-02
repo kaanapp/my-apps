@@ -10,7 +10,7 @@ const pages = {'/': 'index.html','/detay': 'detay.html'};
 http.createServer((req,res) => {
 
 
-    url == '/health') { res.writeHead(200); return res.end('OK'); }
+    if (req.url == '/health') { res.writeHead(200); return res.end('OK'); }
     if (req.url.startsWith('/api')) {
         const target = API_URL + (req.url.slice(4) || '/');
         http.get(target,(apiRes) => {
