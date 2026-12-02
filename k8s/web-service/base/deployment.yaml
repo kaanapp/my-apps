@@ -22,7 +22,7 @@ spec:
             - containerPort: 8080
           env:
             - name: API_URL
-              value: "http://api-service"
+              value: "http://web-service"
           resources:
             requests:
               cpu: 100m
