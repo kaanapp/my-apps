@@ -5,7 +5,7 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/kaanapp/api-service
-    newTag: 291334c051ec0d8983178216b4da5420c6429f7f
+    newTag: {{ github.sha }}
 replicas:
   - name: api-service
     count: 1
