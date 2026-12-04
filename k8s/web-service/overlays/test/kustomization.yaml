@@ -5,7 +5,7 @@ resources:
   - ../../base
 images:
   - name: ghcr.io/kaanapp/web-service
-    newTag: d049e1ae822e857204058bf9b697561d8a2d9997
+    newTag: {{ github.sha }}
 replicas:
   - name: web-service
     count: 1
