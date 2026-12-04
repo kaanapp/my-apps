@@ -1,0 +1,99 @@
+MİNİKUBE
+Minikube is one of the easiest, most flexible and popular methods to run an all-in-one or a multi-node local Kubernetes cluster directly on our local workstations.
+Minikube able to create single and multi node cluster for K8S.
+If you want to use minikube mothods you have to use Linux kernel.(virtual mach. for windows etc.)
+when minikube is initialize a machine, it's download default cluster requirements. (control plane + nodes+ etcd ...)
+
+CONTAINER is the smallest functional working unit of applications. (Like; server.js + node.js + file systems who parts of created image and working instance.)
+POD is the enroller of containers. One pod's include one or more containers. We use pod interlayer for K8S because, pods are mortal and also K8S manage of pods not containers.
+NODE is the working unit of clusters. (VM / Linux server) Node is created of pods. 
+CLUSTER is all of the systems.(Control plane + Nodes+ ...)
+ 
+Nodes not only working in just VM or physical server but also working in both of them at the same time; cloud, environments which working node instances. 
+---------NOTE: -----------
+Requirements for attend to a cluster (for nodes);
+ * Linux kernel
+ * Kubelet
+ * Container runtime
+ * Network connection to control plane
+ * Network connection to other nodes
+----------------------------
+
+IMPORTANT NOTE:
+If you use your clusters on local network, Minikube is not proper method for this. Because you can't join any other network clusters with minikube.
+Minikube only has its own virtual machines. If you want to join other clusters on your cluster network, you have to use kubeadm or k3s technologies.
+
+minikube command : minikube start/stop/delete/profile list/status
+PS C:\Windows\system32> minikube profile list
+┌──────────┬────────┬────────────┬──────────────┬─────────┬────────┬───────┬────────────────┬────────────────────┐
+│ PROFILE  │ DRIVER │  RUNTIME   │      IP      │ VERSION │ STATUS │ NODES │ ACTIVE PROFILE │ ACTIVE KUBECONTEXT │
+├──────────┼────────┼────────────┼──────────────┼─────────┼────────┼───────┼────────────────┼────────────────────┤
+│ minikube │ docker │ containerd │ 192.168.49.2 │ v1.37.0 │ OK     │ 1     │ *              │ *                  │
+└──────────┴────────┴────────────┴──────────────┴─────────┴────────┴───────┴────────────────┴────────────────────┘
+
+meaning of these columns: 
+Our cluster name : minikube
+Our driver : docker (It means minikube is the container has running from docker)
+Our runtime: containerd (Our containers managing from containerd in our pods.)
+
+NOTES: If a minikube cluster has created on as hyperv/virtualbox driver, you can't join  any other cluster like docker, vmware etc.
+
+
+If you want import a project on your cluster as an image; you must to have some requirements;
+ * server.js    : Code of your apps.
+ * package.json : 
+ * Dockerfile   : This file explain how to containerized your apps.
+ * K8S yaml     : Deployments (What will working?) Service (How to connect?) ConfigMap (Settings)
+
+After you created these files, you have to track this steps;
+ * Build of Image ( docker build -t my-apps:1.0 services/api-service or services/web service)
+ * Load your builded Image to minikube cluster ( minikube image load my-apps:1.0)
+ * Implement your image to Cluster ( kubectl apply -R -f k8s/)
+ * Check your podes (kubectl get pods)
+ * Access your service on localhost via browser (kubectl port-forward svc/web-service 8080:80)
+
+---------------NOTE:This method is implement local build on your cluster manually. If you use a tools for automatized this path, you have to use CI/CD tools. Let's learn this.------------------
+
+Run of Docker containers and minikube cluster steps:
+-> Run Docker Containers 
+	Start-Process "C/Hvl/User.../Docker Desktop.lnk	
+-> Run minikube
+	minikube start
+-> Run kubernetes
+	minikube start kubectl
+-> If you running your k8s clusters, your pods will be automatically running stats.
+
+-> Check service status
+	kubectl get svc
+-> Check pods
+	kubectl get pods
+-> If you want to access any service on your browser, you have to do port-forwarding
+	kubectl port-forward svc/my-apps 8080:80	
+	kubectl port-forward svc/argocd-service -n argocd 8080:80
+	
+
+-> 
+admin -> argocd username
+LfdUPfaOmJ-ZsQ9Y -> argocd password
+
+TEST ORTAMINDAN PROD ORTAMINA GEÇİŞ (PROMOTION)
+* git pull -> son versiyon çekilir.
+* git checkout promote-web-service-v2 -> yeni bir branch oluşturulur.
+* test ortamının kustomization.yaml dosyasındaki image etiketi, prod ortamının kustomization.yaml dosyasındaki image etiketi kısmına yapıştırılır.
+* git add . -> yapılan tüm değişiklikler sıraya alınır.
+* git commit -m "" -> değişiklik commit edilir.
+* git push origin promote-web-service-v2 ->Promote-web-service adındaki branchimizden origin branchine pushlanır ve repoya atılır.
+* Git üzerinde main branchine commit-request yapıldığı görülür. 
+* Dosyalar üzerindeki değişiklikler incelenir ve merge-request ile değişiklik ana branch'e kabul edilir. 
+
+
+
+Yapılan değişikliklerden sonra herhangi bir build pipeline çalışmaz (k8s dosyasında yaptığımız için.) ArgoCD' de değişiklik algılanır.
+Yeni pod ayağa kaldırılır. Eski pod öldürülür.
+
+ 
+HERHANGİ BİR ORTAMDAKİ DEĞİŞİKLİĞİ GERİ ALMA (ROLLBACK)
+  
+
+
+ 
