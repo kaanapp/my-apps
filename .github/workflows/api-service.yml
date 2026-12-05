@@ -48,7 +48,7 @@ jobs:
             ghcr.io/kaanapp/api-service:latest
       - name: Test ortamının image etiketini otomatik güncelle
         run: |
-          sed -i "s|newTag: .*|newTag: {{ github.sha }}|" k8s/api-service/overlays/test/kustomization.yaml
+          sed -i "s|newTag: .*|newTag: ${{ github.sha }}|" k8s/api-service/overlays/test/kustomization.yaml
       - name: Değişikliği commit et ve push et
         run: |
           git config user.name "github-actions[bot]"
