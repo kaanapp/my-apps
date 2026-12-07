@@ -39,6 +39,6 @@ spec:
           readinessProbe:
             httpGet:
                 path: /health
-                port: 3000
+                port: 8080
             initialDelaySeconds: 2
             periodSeconds: 5
