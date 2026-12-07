@@ -16,4 +16,4 @@ patches:
     patch: |-
       - op: replace
         path: /data/APP_MESSAGE
-        value: "TEST Ortamı - api-service"
+        value: "TEST ORTAMI - api-service"

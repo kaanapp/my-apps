@@ -9,3 +9,8 @@ images:
 replicas:
   - name: api-service
     count: 2
+patches:
+  - patch: |-
+      - op: replace
+        path: /data/APP_MESSAGE
+        value: "CANLI ORTAM - api-service"

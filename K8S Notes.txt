@@ -91,7 +91,30 @@ TEST ORTAMINDAN PROD ORTAMINA GEÇİŞ (PROMOTION)
 Yapılan değişikliklerden sonra herhangi bir build pipeline çalışmaz (k8s dosyasında yaptığımız için.) ArgoCD' de değişiklik algılanır.
 Yeni pod ayağa kaldırılır. Eski pod öldürülür.
 
- 
+
+ Bilgisayar her yeniden başladığında cp ve worker makineleri farklı IP'lerde başlıyordu. Onları sabit IP yapacak şekilde düzenledik.
+ Bu makinelere erişmek istediğimizde önce multipass list ile makineleri listeliyoruz.
+ Ardından multipass shell cp veya worker ile ubuntu makinemizin içerisine giriyoruz.
+ test/prod ortamımız ve argoCD aracımız cp makinemizde çalışıyor.
+ kubectl get pods -n test/prod ile test ve prod ortamımızın web ve api servislerinin durumlarına bakarız.
+Ayrıca bunları argoCD üzerinden görüntülemek de mümkün. Bunun için önce ArgoCD aracımızı ayağa kaldırıyoruz.
+kubectl get svc argocd-server -n argocd server port adresi alınır. sonra bağlanılır. Kullanıcı admin şifreyi de buradan alıyoruz.
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d; echo
+
+FLANNEL:
+Pod'lara IP ataması yapan ve podların birbirini görmesini sağlayan eklentidir. Kubernetes bunu kendi kendine yapmaz.
+Bir CNI eklentisine bırakır. (CNI: Podlara  IP ataması yapan ve birbirine bağlayan eklentilere verilen ad)
+Her node'a bir adres bloğu verir, o node'daki podlar bu bloktan IP alırlar.
+CP deki bir pod workerdaki bir pod'a mesaj gönderdiğinde Flannel bunu taşır ve orada açar.
+Olmadığı veya doğru çalışmadığı zaman podlar NotReady durumunda kalırlar. Nodelar arasında pod trafiği kesilir.
+Alternatifleri; Calico ve Cilium
+Farkları: Hepsi podları birbirine bağlayabilir AMA yalnızca Calico ve Cilium kim kime erişebilir kuralı koyar.
+Örnek uygulama: test ortamındaki podlar, prod ortamındaki podlara ulaşamasın. Dolayısıyla Flannel'da NetworkPolicy yokken
+diğer alternatiflerinde mevcut.
+
+
+
+
 HERHANGİ BİR ORTAMDAKİ DEĞİŞİKLİĞİ GERİ ALMA (ROLLBACK)
   
 
